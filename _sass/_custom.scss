@@ -1533,8 +1533,12 @@ h1, h2, h3, h4,
     display: none !important;
   }
 
-  .masthead .greedy-nav__toggle {
-    display: flex !important;
+  .masthead .greedy-nav__toggle,
+  .masthead .greedy-nav__toggle.hidden,
+  .masthead .greedy-nav button.greedy-nav__toggle {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     align-items: center !important;
     justify-content: center !important;
     width: 2.4rem !important;
