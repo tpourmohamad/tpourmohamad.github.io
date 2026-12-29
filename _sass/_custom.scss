@@ -1510,7 +1510,7 @@ h1, h2, h3, h4,
 }
 
 
-/* --- v68 Mobile Polish: Hide Home in Bar, Single-Line Affils, Compact Banners --- */
+/* --- v69 Mobile Polish: Restore Hamburger, Banner Contrast, Single-Line Footer --- */
 @media (max-width: 767px) {
   .masthead .greedy-nav {
     display: flex !important;
@@ -1519,6 +1519,7 @@ h1, h2, h3, h4,
     justify-content: space-between !important;
     min-height: 48px !important;
     padding: 6px 12px !important;
+    position: relative !important;
   }
 
   .masthead .greedy-nav .site-title {
@@ -1527,19 +1528,32 @@ h1, h2, h3, h4,
     white-space: nowrap !important;
   }
 
-  /* 1) Hide the duplicate 'Home' link next to the hamburger on mobile */
+  /* Keep inline Home hidden in the bar, but keep the hamburger toggle visible */
   .masthead .greedy-nav .visible-links {
     display: none !important;
   }
 
-  /* Restore Minimal Mistakes' native hamburger button & dropdown */
   .masthead .greedy-nav__toggle {
-    display: inline-block !important;
-    align-self: center !important;
-    height: 2rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 2.4rem !important;
+    height: 2.2rem !important;
     margin-left: 8px !important;
+    padding: 0 6px !important;
+    background: transparent !important;
+    border: 1px solid rgba(11, 45, 72, 0.22) !important;
+    border-radius: 4px !important;
     color: $tp-navy !important;
-    cursor: pointer;
+    cursor: pointer !important;
+    position: relative !important;
+    z-index: 60 !important;
+  }
+
+  .masthead .greedy-nav__toggle .navicon,
+  .masthead .greedy-nav__toggle .navicon::before,
+  .masthead .greedy-nav__toggle .navicon::after {
+    background: $tp-navy !important;
   }
 
   .masthead .greedy-nav .hidden-links:not(.hidden) {
@@ -1547,11 +1561,11 @@ h1, h2, h3, h4,
     position: absolute !important;
     top: 100% !important;
     right: 0 !important;
-    min-width: 180px !important;
+    min-width: 190px !important;
     background: $tp-bg !important;
     border: 1px solid $tp-rule !important;
-    box-shadow: 0 6px 18px rgba(11, 45, 72, 0.12) !important;
-    z-index: 50 !important;
+    box-shadow: 0 6px 18px rgba(11, 45, 72, 0.14) !important;
+    z-index: 70 !important;
   }
 
   .masthead .greedy-nav .hidden-links li {
@@ -1571,7 +1585,7 @@ h1, h2, h3, h4,
     white-space: nowrap !important;
   }
 
-  /* 2) Keep abbvie and UC Santa Cruz on the same line on mobile */
+  /* Single-line affiliations on mobile */
   .tp-hero__affils {
     display: flex !important;
     flex-direction: row !important;
@@ -1596,33 +1610,43 @@ h1, h2, h3, h4,
     margin: 0 2px !important;
   }
 
-  /* Center portrait on mobile */
   .tp-hero__portrait {
     justify-self: center !important;
     margin: 16px auto 0 !important;
   }
 
-  /* 3) Compact subpage banners so more of the photo & page content show */
+  /* Subpage banners: stronger light scrim for legibility + framed photo visibility */
   .tp-subpage-banner {
-    min-height: 145px !important;
-    padding: 20px 16px !important;
+    min-height: 152px !important;
+    padding: 0 !important;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(251, 248, 241, 0.96) 0%,
+        rgba(251, 248, 241, 0.88) 62%,
+        rgba(251, 248, 241, 0.42) 100%
+      ),
+      var(--tp-banner-img) !important;
     background-size: cover !important;
-    background-position: center center !important;
+    background-position: right center !important;
   }
 
   .tp-subpage-banner__inner {
-    padding: 0 !important;
+    padding: 18px 16px !important;
+    max-width: 72% !important;
   }
 
   .tp-subpage-banner__inner h1 {
     font-size: 1.75rem !important;
     margin: 0 0 6px !important;
+    color: $tp-navy !important;
   }
 
   .tp-subpage-banner .page-intro {
-    font-size: 0.92rem !important;
-    line-height: 1.4 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.38 !important;
     margin: 0 !important;
+    color: #1B2430 !important;
   }
 
   .editorial-page .page__inner-wrap {
@@ -1652,10 +1676,37 @@ h1, h2, h3, h4,
     gap: 14px !important;
   }
 
-  .tp-contact-band__inner {
-    padding: 0 16px !important;
+  /* Footer: all 4 links on one line + smaller UCSC logo */
+  .tp-contact-band__inner,
+  .tp-global-footer__inner {
+    padding: 0 12px !important;
     flex-direction: column !important;
     align-items: flex-start !important;
     gap: 10px !important;
+  }
+
+  .tp-global-footer__contact {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    width: 100% !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap !important;
+  }
+
+  .tp-global-footer__contact a {
+    white-space: nowrap !important;
+  }
+
+  .tp-global-footer__contact .tp-sep {
+    padding: 0 2px !important;
+    opacity: 0.65;
+  }
+
+  .tp-global-footer__logo img {
+    height: 36px !important;
+    width: auto !important;
   }
 }
