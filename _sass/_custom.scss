@@ -1,0 +1,1510 @@
+/* Editorial cream, navy, and gold mockup skin for Minimal Mistakes */
+$tp-bg: #FBF8F1;
+$tp-navy: #0B2D48;
+$tp-navy-hover: #144369;
+$tp-gold: #C89B2B;
+$tp-ink: #1B2430;
+$tp-muted: #4A5568;
+$tp-rule: #E2DACB;
+$tp-link: #0F4C81;
+$tp-footer-bg: #E8EDF3;
+
+body {
+  background: $tp-bg !important;
+  color: $tp-ink !important;
+  font-family: "Source Serif 4", Georgia, serif !important;
+}
+
+.masthead {
+  background: $tp-bg !important;
+  border-bottom: 1px solid $tp-rule !important;
+
+  .site-title,
+  .greedy-nav a {
+    color: $tp-navy !important;
+    font-family: "Newsreader", Georgia, serif !important;
+    font-weight: 600;
+  }
+}
+
+.home-mockup .page__inner-wrap,
+.home-mockup .page__content,
+.home-mockup .initial-content {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Hero Banner */
+.tp-hero {
+  position: relative;
+  border-bottom: 1px solid $tp-rule;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(246, 242, 232, 0.95) 0%,
+      rgba(246, 242, 232, 0.85) 38%,
+      rgba(246, 242, 232, 0.35) 68%,
+      rgba(11, 45, 72, 0.16) 100%
+    ),
+    var(--tp-hero-img, url("/assets/images/natural-bridges.jpg")) center / cover no-repeat;
+}
+
+.tp-hero__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 44px 28px;
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 40px;
+  align-items: center;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tp-hero__title {
+  margin: 0 !important;
+  font-family: "Newsreader", Georgia, serif !important;
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem) !important;
+  line-height: 1.08 !important;
+  font-weight: 700 !important;
+  color: $tp-navy !important;
+}
+
+.tp-hero__subtitle {
+  margin: 6px 0 0 !important;
+  font-family: "Newsreader", Georgia, serif !important;
+  font-style: italic;
+  font-size: 1.45rem;
+  color: $tp-navy;
+}
+
+.tp-hero__affils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin: 22px 0 18px;
+  color: $tp-navy;
+}
+
+.tp-affil-abbvie {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.tp-hero__divider {
+  width: 1px;
+  height: 28px;
+  background: #8B97A5;
+}
+
+.tp-affil-ucsc {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tp-hero__bio {
+  max-width: 520px;
+  font-size: 1.08rem;
+  color: #162230;
+  margin-bottom: 24px !important;
+}
+
+.tp-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: $tp-navy;
+  color: #FFFFFF !important;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none !important;
+
+  &:hover {
+    background: $tp-navy-hover;
+  }
+}
+
+.tp-hero__portrait {
+  background: #FFFFFF;
+  padding: 5px;
+  box-shadow: 0 10px 28px rgba(11, 45, 72, 0.22);
+  border-radius: 2px;
+  max-width: 270px;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center top;
+  }
+}
+
+/* Main Sections */
+.tp-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.tp-section {
+  padding: 40px 0;
+  border-bottom: 1px solid $tp-rule;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.tp-heading {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 18px !important;
+  padding-bottom: 6px;
+  font-family: "Newsreader", Georgia, serif !important;
+  font-size: 1.95rem !important;
+  font-weight: 700 !important;
+  color: $tp-navy !important;
+  border: none !important;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 72px;
+    height: 2.5px;
+    background: $tp-gold;
+  }
+}
+
+.tp-research-grid {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 44px;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tp-copy {
+  font-size: 1.06rem;
+  color: $tp-ink;
+}
+
+.tp-key-areas {
+  border-left: 1.5px solid $tp-gold;
+  padding-left: 28px;
+
+  h3 {
+    margin: 0 0 12px !important;
+    font-family: "Newsreader", Georgia, serif !important;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: $tp-navy !important;
+  }
+
+  @media (max-width: 900px) {
+    border-left: none;
+    border-top: 1px solid $tp-rule;
+    padding: 20px 0 0;
+  }
+}
+
+.tp-gold-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    font-size: 1rem;
+
+    &::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: $tp-gold;
+      font-weight: 700;
+    }
+  }
+}
+
+/* Publications Table */
+.tp-pub-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 !important;
+
+  td {
+    border: none !important;
+    background: transparent !important;
+    padding: 9px 0 !important;
+    font-size: 1.02rem;
+    vertical-align: top;
+  }
+}
+
+.tp-pub-title {
+  width: 58%;
+  padding-right: 20px !important;
+}
+
+.tp-pub-venue {
+  width: 26%;
+  padding-right: 16px !important;
+}
+
+.tp-pub-links {
+  width: 16%;
+  text-align: right;
+  white-space: nowrap;
+
+  a {
+    color: $tp-link;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.tp-sep {
+  color: #8A8170;
+  margin: 0 6px;
+}
+
+/* Books, Software & Service */
+.tp-lower-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tp-books-software-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: start;
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tp-book-covers {
+  display: flex;
+  gap: 16px;
+}
+
+.tp-book-tile {
+  display: flex;
+  align-items: flex-start;
+  width: 130px;
+  aspect-ratio: 2 / 3;
+  padding: 16px 14px;
+  border-radius: 2px;
+  color: #FFFFFF !important;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none !important;
+  box-shadow: 0 6px 16px rgba(11, 45, 72, 0.16);
+
+  &--bo {
+    background: linear-gradient(165deg, #0B2D48 0%, #1C5A82 100%);
+  }
+
+  &--cmc {
+    background: linear-gradient(165deg, #1E6FA8 0%, #58A6D8 100%);
+  }
+}
+
+.tp-software-card {
+  border-left: 1px solid $tp-rule;
+  padding-left: 24px;
+
+  p {
+    margin: 0 0 6px !important;
+    font-size: 0.98rem;
+  }
+}
+
+.tp-software-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: $tp-navy;
+  margin-bottom: 6px;
+}
+
+.tp-software-meta {
+  font-style: italic;
+  color: $tp-muted;
+  font-size: 0.94rem !important;
+  margin-bottom: 12px !important;
+}
+
+.tp-gh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  color: $tp-link;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tp-service-col {
+  border-left: 1px solid $tp-rule;
+  padding-left: 30px;
+
+  @media (max-width: 900px) {
+    border-left: none;
+    border-top: 1px solid $tp-rule;
+    padding: 22px 0 0;
+  }
+}
+
+/* Footer / Contact */
+.tp-contact-band {
+  background: $tp-footer-bg;
+  border-top: 1px solid #D2DBE5;
+  padding: 28px 0;
+}
+
+.tp-contact-band__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+
+  h2 {
+    margin: 0 0 10px !important;
+    font-family: "Newsreader", Georgia, serif !important;
+    font-size: 1.65rem !important;
+    color: $tp-navy !important;
+    border: none !important;
+  }
+}
+
+.tp-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.95rem;
+
+  a {
+    color: $tp-ink;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  i {
+    color: $tp-navy;
+  }
+}
+
+.tp-footer-ucsc {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: $tp-navy;
+  letter-spacing: 0.03em;
+}
+
+.page__footer {
+  background: $tp-footer-bg !important;
+  border-top: none !important;
+  color: $tp-muted !important;
+}
+
+
+/* --- v7 Aesthetic Polish (matching screenshot & editorial mockup) --- */
+.masthead__inner-wrap {
+  max-width: 1120px !important;
+  padding: 0.75em 28px !important;
+}
+
+.greedy-nav {
+  background: transparent !important;
+  .visible-links a {
+    margin: 0 0.85em !important;
+    font-size: 0.98rem !important;
+    letter-spacing: 0.01em;
+    &:before {
+      background: $tp-gold !important;
+      height: 2px !important;
+    }
+  }
+}
+
+.search__toggle {
+  color: $tp-navy !important;
+}
+
+/* Full-bleed hero frame matching screenshot composition */
+.tp-hero {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(251, 248, 241, 0.96) 0%,
+      rgba(251, 248, 241, 0.88) 42%,
+      rgba(247, 232, 198, 0.48) 72%,
+      rgba(218, 179, 122, 0.28) 100%
+    ),
+    var(--tp-hero-img, url("/assets/images/natural-bridges.jpg")) center 58% / cover no-repeat !important;
+}
+
+.tp-hero__inner {
+  padding: 46px 28px !important;
+  grid-template-columns: 1.35fr 265px !important;
+  gap: 48px !important;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.tp-hero__title {
+  font-size: clamp(2.85rem, 4.6vw, 3.85rem) !important;
+  line-height: 1.03 !important;
+  letter-spacing: -0.015em;
+}
+
+.tp-hero__subtitle {
+  margin-top: 10px !important;
+  font-size: 1.35rem !important;
+  color: #2B3B4E !important;
+}
+
+.tp-hero__affils {
+  gap: 18px !important;
+  margin: 20px 0 16px !important;
+}
+
+.tp-hero__bio {
+  max-width: 470px !important;
+  font-size: 1.03rem !important;
+  line-height: 1.55 !important;
+  color: #23303F !important;
+}
+
+.tp-btn {
+  padding: 9px 16px !important;
+  border-radius: 5px !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 6px rgba(11, 45, 72, 0.14);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.tp-hero__portrait {
+  padding: 6px !important;
+  border-radius: 2px !important;
+  box-shadow: 0 14px 32px rgba(11, 45, 72, 0.25) !important;
+  justify-self: end;
+
+  @media (max-width: 900px) {
+    justify-self: start;
+  }
+}
+
+/* Subpage editorial banners & cards */
+.editorial-page .page__inner-wrap {
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+  padding: 36px 28px 56px !important;
+}
+
+.page-banner {
+  border-bottom: 1px solid $tp-rule;
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+
+  h1 {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 8px !important;
+    padding-bottom: 8px;
+    font-family: "Newsreader", Georgia, serif !important;
+    font-size: 2.35rem !important;
+    color: $tp-navy !important;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 72px;
+      height: 2.5px;
+      background: $tp-gold;
+    }
+  }
+
+  .page-intro {
+    margin: 6px 0 0 !important;
+    color: $tp-muted;
+    font-size: 1.08rem;
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  margin: 20px 0 32px;
+}
+
+.soft-card,
+.contact-panel {
+  background: #FFFDF8;
+  border: 1px solid $tp-rule;
+  border-top: 3px solid $tp-gold;
+  border-radius: 4px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 14px rgba(11, 45, 72, 0.05);
+}
+
+
+/* --- v8 Scaling & Brand Typography Polish --- */
+.masthead__inner-wrap {
+  max-width: 1280px !important;
+  padding: 0.85em 36px !important;
+}
+
+.tp-hero__inner {
+  max-width: 1280px !important;
+  padding: 64px 36px !important;
+  grid-template-columns: 1.4fr 300px !important;
+  gap: 56px !important;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr !important;
+    padding: 40px 24px !important;
+  }
+}
+
+.tp-hero__title {
+  font-size: clamp(3.1rem, 5.2vw, 4.3rem) !important;
+  line-height: 1.02 !important;
+}
+
+.tp-hero__subtitle {
+  font-size: 1.5rem !important;
+  margin-top: 12px !important;
+}
+
+.tp-hero__affils {
+  gap: 22px !important;
+  margin: 24px 0 20px !important;
+}
+
+.tp-affil-abbvie {
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-size: 1.85rem !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: lowercase !important;
+  color: $tp-navy !important;
+}
+
+.tp-hero__divider {
+  height: 30px !important;
+  background: rgba(11, 45, 72, 0.28) !important;
+}
+
+.tp-affil-ucsc {
+  font-family: "Libre Baskerville", "Newsreader", Georgia, serif !important;
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: $tp-navy !important;
+}
+
+.tp-hero__bio {
+  max-width: 560px !important;
+  font-size: 1.12rem !important;
+  line-height: 1.6 !important;
+  margin-bottom: 28px !important;
+}
+
+.tp-btn {
+  padding: 11px 20px !important;
+  font-size: 0.96rem !important;
+}
+
+.tp-hero__portrait {
+  max-width: 300px !important;
+  width: 100%;
+}
+
+.tp-container {
+  max-width: 1280px !important;
+  padding: 0 36px !important;
+}
+
+.tp-section {
+  padding: 52px 0 !important;
+}
+
+.tp-contact-band__inner {
+  max-width: 1280px !important;
+  padding: 0 36px !important;
+}
+
+.tp-footer-ucsc {
+  font-family: "Libre Baskerville", "Newsreader", Georgia, serif !important;
+  font-size: 1.35rem !important;
+  letter-spacing: 0.08em !important;
+}
+
+.editorial-page .page__inner-wrap {
+  max-width: 1280px !important;
+  padding: 44px 36px 64px !important;
+}
+
+
+/* --- v9 Full-Width Stretch & Official Wordmark Images --- */
+.masthead__inner-wrap {
+  max-width: 96% !important;
+  width: 100% !important;
+  padding: 0.9em 3% !important;
+}
+
+.tp-hero {
+  width: 100% !important;
+}
+
+.tp-hero__inner {
+  max-width: 96% !important;
+  width: 100% !important;
+  padding: 64px 3% !important;
+  grid-template-columns: 1.45fr 310px !important;
+  gap: 64px !important;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr !important;
+    padding: 40px 5% !important;
+  }
+}
+
+.tp-affil-logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.tp-affil-logo--abbvie img {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+.tp-affil-logo--ucsc img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
+.tp-footer-ucsc-img {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.tp-container {
+  max-width: 96% !important;
+  width: 100% !important;
+  padding: 0 3% !important;
+}
+
+.tp-contact-band__inner {
+  max-width: 96% !important;
+  width: 100% !important;
+  padding: 0 3% !important;
+}
+
+.editorial-page .page__inner-wrap {
+  max-width: 96% !important;
+  width: 100% !important;
+  padding: 44px 3% 64px !important;
+}
+
+
+/* --- v10 True Full-Width Stretch & Larger Official Affiliation Logos --- */
+.masthead,
+.tp-hero,
+.tp-contact-band,
+.page__footer {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.masthead__inner-wrap {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0.9em 4vw !important;
+}
+
+.tp-hero__inner {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 64px 4vw !important;
+  grid-template-columns: minmax(0, 1.45fr) 320px !important;
+  gap: 5vw !important;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr !important;
+    padding: 40px 5vw !important;
+  }
+}
+
+.tp-hero__bio {
+  max-width: 640px !important;
+}
+
+.tp-hero__portrait {
+  max-width: 320px !important;
+  width: 100% !important;
+}
+
+.tp-hero__affils {
+  display: flex !important;
+  align-items: center !important;
+  gap: 24px !important;
+  margin: 26px 0 22px !important;
+}
+
+.tp-affil-logo--abbvie img {
+  height: 44px !important;
+  width: auto !important;
+  display: block !important;
+}
+
+.tp-hero__divider {
+  height: 40px !important;
+  width: 1.5px !important;
+  background: rgba(11, 45, 72, 0.35) !important;
+}
+
+.tp-affil-logo--ucsc img {
+  height: 44px !important;
+  width: auto !important;
+  display: block !important;
+}
+
+.tp-footer-ucsc-img {
+  height: 36px !important;
+  width: auto !important;
+  display: block !important;
+}
+
+.tp-container {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 4vw !important;
+}
+
+.tp-contact-band__inner {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 4vw !important;
+}
+
+.editorial-page .page__inner-wrap {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 44px 4vw 64px !important;
+}
+
+/* Override Minimal Mistakes .page wrapper max-width if applied */
+.home-mockup #main,
+.editorial-page #main {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+
+/* --- v12 Global Footer with UCSC Banana Slug Logo (bottom right of every page) --- */
+.page__footer {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: $tp-footer-bg !important;
+  border-top: 1px solid #D2DBE5 !important;
+  color: $tp-muted !important;
+
+  footer {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+.tp-global-footer {
+  width: 100%;
+  padding: 26px 0;
+}
+
+.tp-global-footer__inner {
+  width: 100%;
+  max-width: none;
+  padding: 0 4vw;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.tp-global-footer__left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tp-global-footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.96rem;
+
+  a {
+    color: $tp-navy !important;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline !important;
+    }
+  }
+}
+
+.tp-global-footer__logo {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  img {
+    height: 64px;
+    width: auto;
+    display: block;
+  }
+}
+
+.page__footer-copyright {
+  margin: 0 !important;
+  font-size: 0.85rem !important;
+  color: $tp-muted !important;
+}
+
+
+/* --- v14 Reference Image Aspect Ratio, Typography & Single-Line Title Polish --- */
+.masthead__inner-wrap {
+  max-width: 1180px !important;
+  width: 100% !important;
+  padding: 0.75em 28px !important;
+}
+
+.tp-hero__inner {
+  max-width: 1180px !important;
+  width: 100% !important;
+  padding: 40px 28px !important;
+  grid-template-columns: minmax(0, 1.38fr) 290px !important;
+  gap: 36px !important;
+  align-items: center !important;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr !important;
+    padding: 32px 24px !important;
+  }
+}
+
+.tp-hero__title {
+  font-family: "Newsreader", Georgia, serif !important;
+  font-size: clamp(2.35rem, 3.6vw, 3.25rem) !important;
+  line-height: 1.08 !important;
+  white-space: nowrap !important;
+  letter-spacing: -0.01em !important;
+
+  @media (max-width: 720px) {
+    white-space: normal !important;
+  }
+}
+
+.tp-hero__subtitle {
+  font-family: "Newsreader", Georgia, serif !important;
+  font-style: italic !important;
+  font-size: 1.35rem !important;
+  margin-top: 6px !important;
+  color: #1B2430 !important;
+}
+
+.tp-hero__affils {
+  gap: 18px !important;
+  margin: 16px 0 14px !important;
+}
+
+.tp-affil-logo--abbvie img {
+  height: 34px !important;
+}
+
+.tp-hero__divider {
+  height: 30px !important;
+}
+
+.tp-affil-logo--ucsc img {
+  height: 34px !important;
+}
+
+.tp-hero__bio {
+  max-width: 500px !important;
+  font-size: 1.0rem !important;
+  line-height: 1.48 !important;
+  margin-bottom: 18px !important;
+}
+
+.tp-hero__portrait {
+  max-width: 290px !important;
+  width: 100% !important;
+  padding: 5px !important;
+
+  img {
+    aspect-ratio: 10 / 9 !important;
+    object-fit: cover !important;
+    object-position: center 18% !important;
+  }
+}
+
+.tp-container {
+  max-width: 1180px !important;
+  width: 100% !important;
+  padding: 0 28px !important;
+}
+
+.tp-section {
+  padding: 32px 0 !important;
+}
+
+.tp-heading {
+  font-size: 1.75rem !important;
+  margin-bottom: 14px !important;
+}
+
+.tp-global-footer__inner {
+  max-width: 1180px !important;
+  width: 100% !important;
+  padding: 0 28px !important;
+  margin: 0 auto !important;
+}
+
+.editorial-page .page__inner-wrap {
+  max-width: 1180px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 36px 28px 56px !important;
+}
+
+
+/* --- v15 Hide Search Icon & Always Show All Navigation Links (No Hamburger Dropdown) --- */
+.search__toggle,
+.greedy-nav__toggle,
+.greedy-nav .hidden-links {
+  display: none !important;
+}
+
+.greedy-nav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+
+  .visible-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    overflow: visible !important;
+    margin-left: auto !important;
+
+    li {
+      display: inline-block !important;
+      flex: 0 0 auto !important;
+    }
+
+    a {
+      margin: 0 0.7em !important;
+      white-space: nowrap !important;
+    }
+  }
+}
+
+
+/* --- v16 Book Cover Images --- */
+.tp-book-cover-link {
+  display: block;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(11, 45, 72, 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(11, 45, 72, 0.24);
+  }
+}
+
+.tp-book-cover-img {
+  display: block;
+  height: 195px;
+  width: auto;
+  object-fit: cover;
+}
+
+.book-cover-img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 8px 20px rgba(11, 45, 72, 0.16);
+  margin-bottom: 14px;
+}
+
+
+/* --- v17 Softer Editorial Weights & Uniform Navy Typography --- */
+body,
+.tp-hero__bio,
+.tp-copy,
+.tp-gold-list,
+.tp-gold-list li,
+.tp-pub-table td,
+.editorial-page,
+.editorial-page p,
+.editorial-page li {
+  color: $tp-navy !important;
+  font-optical-sizing: auto;
+}
+
+.tp-hero__title {
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.tp-heading,
+.page-banner h1,
+.tp-key-areas h3,
+.tp-software-head,
+.soft-card h2,
+.soft-card h3 {
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.tp-hero__subtitle {
+  color: $tp-navy !important;
+  font-weight: 400 !important;
+}
+
+.tp-software-meta,
+.page-banner .page-intro,
+.page__footer-copyright,
+.tp-muted {
+  color: rgba(11, 45, 72, 0.72) !important;
+}
+
+
+/* --- v18 Fix Subsequent Pages Horizontal Span to Match Homepage --- */
+body.editorial-page,
+.editorial-page .initial-content,
+.editorial-page #main,
+.editorial-page .page,
+.editorial-page .page__inner-wrap,
+.editorial-page .page__content {
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  float: none !important;
+}
+
+.editorial-page .page {
+  padding-inline-end: 0 !important;
+}
+
+.editorial-page .page__inner-wrap {
+  padding: 36px 4vw 56px !important;
+}
+
+@media (min-width: 64em) {
+  .editorial-page .page {
+    width: 100% !important;
+    padding-inline-end: 0 !important;
+  }
+}
+
+
+/* --- v19 Match Subpage Container Span Exactly to Homepage --- */
+.editorial-page .page__inner-wrap {
+  max-width: 1180px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 36px 28px 56px !important;
+  float: none !important;
+}
+
+@media (max-width: 720px) {
+  .editorial-page .page__inner-wrap {
+    padding: 28px 20px 44px !important;
+  }
+}
+
+
+/* --- v21 Individual Book Pages --- */
+.tp-book-breadcrumb {
+  margin: 0 0 10px !important;
+  font-size: 0.92rem;
+
+  a {
+    color: $tp-navy !important;
+    text-decoration: none !important;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline !important;
+    }
+  }
+}
+
+.tp-book-detail {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  margin-top: 10px;
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.tp-book-detail__body {
+  p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-top: 0;
+  }
+}
+
+.tp-book-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+
+/* --- v22 Remove Duplicate Page Title & Book Title Link Consistency --- */
+.editorial-page #page-title {
+  display: none !important;
+}
+
+/* --- v31 Alternating Section Accents & Ascending-by-Age Numbering --- */
+.tp-pub-section {
+  padding: 12px 0 12px 20px;
+  margin: 18px 0 26px;
+  background: rgba(11, 45, 72, 0.018);
+  border-radius: 0 4px 4px 0;
+
+  > h2 {
+    margin-top: 0 !important;
+  }
+}
+
+.tp-pub-section--gold {
+  border-left: 3px solid $tp-gold;
+}
+
+.tp-pub-section--blue {
+  border-left: 3px solid $tp-navy;
+}
+
+.tp-books-callout {
+  border-left: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+
+.tp-bib-list,
+.tp-pub-list {
+  margin: 8px 0 6px;
+  padding-left: 2.6em;
+  line-height: 1.62;
+}
+
+.tp-pub-list li::marker {
+  font-weight: 600;
+  color: $tp-navy;
+}
+
+
+/* --- v36 Editorial Software Cards & Hex Showcase --- */
+.tp-soft-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 18px 0 32px;
+}
+
+@media (max-width: 720px) {
+  .tp-soft-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tp-soft-card {
+  padding: 18px 20px;
+  background: rgba(11, 45, 72, 0.02);
+  border-radius: 0 4px 4px 0;
+}
+
+.tp-soft-card--gold {
+  border-left: 3px solid $tp-gold;
+}
+
+.tp-soft-card--blue {
+  border-left: 3px solid $tp-navy;
+}
+
+.tp-soft-card__title {
+  margin: 0 0 6px !important;
+  color: $tp-navy;
+}
+
+.tp-soft-card__desc {
+  margin: 0 0 10px;
+  line-height: 1.55;
+}
+
+.tp-soft-card__links {
+  font-size: 0.94em;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.tp-hex-showcase {
+  margin: 24px 0 8px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+  }
+}
+
+
+/* --- v47 / v48 1x2 Software Row --- */
+.tp-software-row-1x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+
+  .tp-software-card {
+    min-width: 0;
+    width: 100%;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* --- v55 True Full-Bleed Subpage Photo Banners (Publications & Software) --- */
+.editorial-page #main,
+.editorial-page .page,
+.editorial-page .page__inner-wrap,
+.editorial-page .page__content {
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.editorial-page .page__inner-wrap {
+  padding-top: 0 !important;
+  padding-bottom: 56px !important;
+}
+
+.tp-subpage-banner {
+  position: relative;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 230px;
+  margin: 0 0 32px 0 !important;
+  border-bottom: 1px solid $tp-rule;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(251, 248, 241, 0.93) 0%,
+      rgba(251, 248, 241, 0.80) 46%,
+      rgba(11, 45, 72, 0.14) 100%
+    ),
+    var(--tp-banner-img, url("/assets/images/lighthouse.jpg")) center 55% / cover no-repeat !important;
+}
+
+.tp-subpage-banner__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 68px 28px;
+
+  h1 {
+    margin: 0 0 8px !important;
+    color: $tp-navy !important;
+  }
+
+  .page-intro {
+    margin: 0 !important;
+    max-width: 680px;
+    color: $tp-navy !important;
+  }
+}
+
+.editorial-page .page__content > :not(.tp-subpage-banner) {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+
+/* --- v57 / v58 / v59 / v60 Circular Hero Portrait (Gold Outer + Navy Inner Ring) --- */
+.tp-hero__portrait {
+  width: 268px !important;
+  height: 268px !important;
+  max-width: 268px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  padding: 6px !important;
+  background: $tp-navy !important;
+  border: 4px solid $tp-gold !important;
+  overflow: hidden !important;
+  box-shadow: 0 14px 32px rgba(11, 45, 72, 0.28) !important;
+  justify-self: end;
+
+  img {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    object-position: center 16% !important;
+    display: block !important;
+  }
+
+  @media (max-width: 900px) {
+    width: 210px !important;
+    height: 210px !important;
+    max-width: 210px !important;
+    justify-self: start;
+  }
+}
+
+
+/* --- v61 Soft Typography Test: Lora (headings) + DM Sans (body/UI) --- */
+body,
+.editorial-page,
+.editorial-page p,
+.editorial-page li,
+.tp-hero__bio,
+.tp-copy,
+.tp-gold-list,
+.tp-gold-list li,
+.tp-pub-table td,
+.tp-software-meta,
+.page-banner .page-intro,
+.page__footer-copyright,
+.btn,
+.tp-btn {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+h1, h2, h3, h4,
+.tp-hero__title,
+.tp-hero__subtitle,
+.tp-heading,
+.page-banner h1,
+.tp-subpage-banner__inner h1,
+.tp-key-areas h3,
+.tp-software-head,
+.soft-card h2,
+.soft-card h3 {
+  font-family: "Lora", Georgia, serif !important;
+}
