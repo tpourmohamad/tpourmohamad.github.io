@@ -1508,3 +1508,95 @@ h1, h2, h3, h4,
 .soft-card h3 {
   font-family: "Lora", Georgia, serif !important;
 }
+
+
+/* --- v66 Mobile Navigation & Responsive Polish --- */
+@media (max-width: 767px) {
+  .masthead .greedy-nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px 14px !important;
+    min-height: 48px !important;
+    padding: 6px 12px !important;
+  }
+
+  .masthead .greedy-nav .site-title {
+    margin-right: auto !important;
+    font-size: 1rem !important;
+    white-space: nowrap !important;
+  }
+
+  .masthead .greedy-nav .visible-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .masthead .greedy-nav .visible-links li {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+  }
+
+  .masthead .greedy-nav .visible-links a {
+    font-size: 0.9rem !important;
+    padding: 6px 4px !important;
+    white-space: nowrap !important;
+  }
+
+  .masthead .greedy-nav__toggle,
+  .masthead .greedy-nav .hidden-links {
+    display: none !important;
+  }
+
+  /* Subpage banners & inner spacing */
+  .tp-subpage-banner {
+    min-height: 185px !important;
+    padding: 28px 18px !important;
+  }
+
+  .tp-subpage-banner__inner h1 {
+    font-size: 2rem !important;
+  }
+
+  .editorial-page .page__inner-wrap {
+    padding: 20px 16px 36px !important;
+  }
+
+  /* Publications table readability on narrow screens */
+  .tp-pub-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.92rem !important;
+  }
+
+  /* Book tiles & software cards */
+  .tp-book-covers {
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  .tp-book-tile {
+    width: calc(50% - 6px) !important;
+    min-width: 132px !important;
+  }
+
+  .tp-soft-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .tp-contact-band__inner {
+    padding: 0 16px !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+}
