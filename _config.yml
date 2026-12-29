@@ -27,7 +27,7 @@ description: >- # this means to ignore newlines in the text below
 #twitter_username: 
 github_username: tpourmohamad
 minimal_mistakes_skin: "default" #"default" "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum" "sunrise"
-search: true
+search: false
 
 # Build settings
 markdown: kramdown
@@ -65,7 +65,7 @@ plugins:
 author:
   name   : "Tony Pourmohamad"
   avatar : "/assets/images/me.jpeg"
-  bio    : Associate Director at AbbVie & Assistant Adjunct Professor at UCSC
+  bio    : Associate Director, Exploratory Statistics at AbbVie | Assistant Adjunct Professor at UC Santa Cruz
   links:
     - label: "Email"
       icon: "fas fa-fw fa-envelope"
@@ -75,7 +75,7 @@ author:
       url: "https://github.com/tpourmohamad"
     - label: "Scholar"
       icon: "ai ai-google-scholar"
-      url: "https://scholar.google.com/citations?hl=en&user=YUhKdoIAAAAJ"
+      url: "https://scholar.google.com/citations?user=mG3KCtsAAAAJ&hl=en&oi=ao"
     - label: "Linkedin"
       icon: "fab fa-fw fa-linkedin"
       url: "https://www.linkedin.com/in/tony-pourmohamad-3a41021b/"
@@ -97,7 +97,7 @@ defaults:
     values:
       layout: single
       classes: wide
-      author_profile: true
+      author_profile: false
       show_date: true
       read_time: true
       comments: true
@@ -110,7 +110,7 @@ defaults:
     values:
       layout: single
       classes: wide
-      author_profile: true
+      author_profile: false
 
 # Social
 # https://mmistakes.github.io/minimal-mistakes/docs/configuration/#twitter-cards-and-facebook-open-graph
