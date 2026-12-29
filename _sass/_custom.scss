@@ -1510,14 +1510,13 @@ h1, h2, h3, h4,
 }
 
 
-/* --- v66 Mobile Navigation & Responsive Polish --- */
+/* --- v67 Restore Mobile Hamburger Dropdown + Responsive Polish --- */
 @media (max-width: 767px) {
   .masthead .greedy-nav {
     display: flex !important;
-    flex-wrap: wrap !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 6px 14px !important;
+    justify-content: space-between !important;
     min-height: 48px !important;
     padding: 6px 12px !important;
   }
@@ -1528,33 +1527,47 @@ h1, h2, h3, h4,
     white-space: nowrap !important;
   }
 
-  .masthead .greedy-nav .visible-links {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 4px 12px !important;
+  /* Restore Minimal Mistakes' native hamburger button & dropdown */
+  .masthead .greedy-nav__toggle {
+    display: inline-block !important;
+    align-self: center !important;
+    height: 2rem !important;
+    margin-left: 8px !important;
+    color: $tp-navy !important;
+    cursor: pointer;
+  }
+
+  /* Show hidden-links when the theme JS removes the .hidden class */
+  .masthead .greedy-nav .hidden-links:not(.hidden) {
+    display: block !important;
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    min-width: 180px !important;
+    background: $tp-bg !important;
+    border: 1px solid $tp-rule !important;
+    box-shadow: 0 6px 18px rgba(11, 45, 72, 0.12) !important;
+    z-index: 50 !important;
+  }
+
+  .masthead .greedy-nav .hidden-links li {
+    display: block !important;
     margin: 0 !important;
-    padding: 0 !important;
-    max-width: 100% !important;
+    border-bottom: 1px solid $tp-rule !important;
   }
 
-  .masthead .greedy-nav .visible-links li {
-    display: inline-flex !important;
-    flex: 0 0 auto !important;
+  .masthead .greedy-nav .hidden-links li:last-child {
+    border-bottom: none !important;
   }
 
-  .masthead .greedy-nav .visible-links a {
-    font-size: 0.9rem !important;
-    padding: 6px 4px !important;
+  .masthead .greedy-nav .hidden-links a {
+    display: block !important;
+    padding: 12px 16px !important;
+    color: $tp-navy !important;
     white-space: nowrap !important;
   }
 
-  .masthead .greedy-nav__toggle,
-  .masthead .greedy-nav .hidden-links {
-    display: none !important;
-  }
-
-  /* Subpage banners & inner spacing */
+  /* Keep subpage banners & inner spacing mobile-friendly */
   .tp-subpage-banner {
     min-height: 185px !important;
     padding: 28px 18px !important;
@@ -1568,7 +1581,6 @@ h1, h2, h3, h4,
     padding: 20px 16px 36px !important;
   }
 
-  /* Publications table readability on narrow screens */
   .tp-pub-table {
     display: block;
     width: 100%;
@@ -1577,7 +1589,6 @@ h1, h2, h3, h4,
     font-size: 0.92rem !important;
   }
 
-  /* Book tiles & software cards */
   .tp-book-covers {
     flex-wrap: wrap !important;
     gap: 12px !important;
