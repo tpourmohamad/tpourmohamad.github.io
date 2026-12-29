@@ -1510,7 +1510,7 @@ h1, h2, h3, h4,
 }
 
 
-/* --- v67 Restore Mobile Hamburger Dropdown + Responsive Polish --- */
+/* --- v68 Mobile Polish: Hide Home in Bar, Single-Line Affils, Compact Banners --- */
 @media (max-width: 767px) {
   .masthead .greedy-nav {
     display: flex !important;
@@ -1527,6 +1527,11 @@ h1, h2, h3, h4,
     white-space: nowrap !important;
   }
 
+  /* 1) Hide the duplicate 'Home' link next to the hamburger on mobile */
+  .masthead .greedy-nav .visible-links {
+    display: none !important;
+  }
+
   /* Restore Minimal Mistakes' native hamburger button & dropdown */
   .masthead .greedy-nav__toggle {
     display: inline-block !important;
@@ -1537,7 +1542,6 @@ h1, h2, h3, h4,
     cursor: pointer;
   }
 
-  /* Show hidden-links when the theme JS removes the .hidden class */
   .masthead .greedy-nav .hidden-links:not(.hidden) {
     display: block !important;
     position: absolute !important;
@@ -1567,18 +1571,62 @@ h1, h2, h3, h4,
     white-space: nowrap !important;
   }
 
-  /* Keep subpage banners & inner spacing mobile-friendly */
+  /* 2) Keep abbvie and UC Santa Cruz on the same line on mobile */
+  .tp-hero__affils {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    margin: 12px 0 !important;
+  }
+
+  .tp-affil-logo--abbvie img,
+  .tp-affil-logo--ucsc img {
+    height: 24px !important;
+    width: auto !important;
+    max-width: 135px !important;
+  }
+
+  .tp-hero__divider {
+    display: inline-block !important;
+    height: 20px !important;
+    width: 1px !important;
+    margin: 0 2px !important;
+  }
+
+  /* Center portrait on mobile */
+  .tp-hero__portrait {
+    justify-self: center !important;
+    margin: 16px auto 0 !important;
+  }
+
+  /* 3) Compact subpage banners so more of the photo & page content show */
   .tp-subpage-banner {
-    min-height: 185px !important;
-    padding: 28px 18px !important;
+    min-height: 145px !important;
+    padding: 20px 16px !important;
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+
+  .tp-subpage-banner__inner {
+    padding: 0 !important;
   }
 
   .tp-subpage-banner__inner h1 {
-    font-size: 2rem !important;
+    font-size: 1.75rem !important;
+    margin: 0 0 6px !important;
+  }
+
+  .tp-subpage-banner .page-intro {
+    font-size: 0.92rem !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
   }
 
   .editorial-page .page__inner-wrap {
-    padding: 20px 16px 36px !important;
+    padding: 18px 16px 36px !important;
   }
 
   .tp-pub-table {
