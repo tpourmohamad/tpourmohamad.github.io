@@ -37,11 +37,11 @@ classes: wide home-mockup
 </section>
 
 <div class="tp-container">
-    <section id="about" class="tp-section tp-section--about">
-    <h2 class="tp-heading">About</h2>
-    <p class="tp-copy">Welcome. I am an Associate Director in Exploratory Statistics at AbbVie.</p>
-    <p class="tp-copy">Previously, I was a Principal Statistical Scientist in the Department of Data and Statistical Sciences at Genentech. I received my Ph.D. from the Department of Statistics and Applied Mathematics at the University of California, Santa Cruz, where my doctoral research focused on constrained optimization for computer experiments.</p>
-    <p class="tp-copy">In addition to my industry role, I am an Assistant Adjunct Professor in the Statistics Department at the University of California, Santa Cruz, and an Associate Editor for <em>Technometrics</em>.</p>
+    <section id="welcome" class="tp-section tp-section--welcome">
+    <h2 class="tp-heading">Welcome</h2>
+    <p class="tp-copy">I am an Associate Director in Exploratory Statistics at AbbVie.</p>
+    <p class="tp-copy">Previously, I was a Principal Statistical Scientist in the Department of Data and Statistical Sciences at Genentech. I received my Ph.D. in Statistics and Applied Mathematics from the University of California, Santa Cruz, where my doctoral research focused on constrained optimization for computer experiments.</p>
+    <p class="tp-copy">In addition to my industry role, I am an Assistant Adjunct Professor in the Department of Statistics at the University of California, Santa Cruz, and an Associate Editor for <em>Technometrics</em>.</p>
   </section>
 
 <section id="research" class="tp-section">
