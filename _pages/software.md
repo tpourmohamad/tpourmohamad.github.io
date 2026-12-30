@@ -6,7 +6,7 @@ author_profile: false
 classes: wide editorial-page
 ---
 
-<section class="tp-subpage-banner" style="--tp-banner-img: url('/assets/images/railroad.jpg');">
+<section class="tp-subpage-banner tp-subpage-banner--software" style="--tp-banner-img: url('/assets/images/railroad.jpg');">
   <div class="tp-subpage-banner__inner">
     <h1>Software</h1>
     <p class="page-intro">Here are some R packages that I have written or am currently developing:</p>
