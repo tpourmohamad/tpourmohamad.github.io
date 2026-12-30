@@ -1,7 +1,0 @@
-main:
-  - title: "Home"
-    url: /
-  - title: "Publications"
-    url: /publications/
-  - title: "Software"
-    url: /software/
