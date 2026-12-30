@@ -49,7 +49,7 @@ classes: wide home-mockup
       <div>
         <h2 class="tp-heading">Research Interests</h2>
         <p class="tp-copy">
-          My research focuses on developing and applying Bayesian and computational statistical methods to challenging problems in biopharmaceutical research and development. My methodological interests include Bayesian inference, Bayesian optimization, and the modeling and design of computer experiments, as well as uncertainty quantification through tolerance intervals and related methods. My applied work spans clinical and nonclinical drug development, biopharmaceutical CMC, and sequential decision-making approaches that support the 3Rs in preclinical research.
+          My research focuses on developing and applying Bayesian and computational statistical methods to challenging problems in biopharmaceutical research and development. My methodological interests include Bayesian inference, Bayesian optimization, and the design and analysis of computer experiments, as well as methods for estimating population quantiles and constructing tolerance intervals. My applied work spans clinical and nonclinical drug development, biopharmaceutical CMC, and sequential decision-making approaches that support the 3Rs in preclinical research.
         </p>
       </div>
       <aside class="tp-key-areas">
