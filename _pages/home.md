@@ -10,7 +10,7 @@ classes: wide home-mockup
   <div class="tp-hero__inner">
     <div>
       <h1 class="tp-hero__title">Tony Pourmohamad</h1>
-      <p class="tp-hero__subtitle">Associate Director, Exploratory Statistics</p>
+      <p class="tp-hero__subtitle">Associate Director, Exploratory Statistics<br />Assistant Adjunct Professor</p>
 
       <div class="tp-hero__affils">
         <a href="https://www.abbvie.com/" target="_blank" rel="noopener" class="tp-affil-logo tp-affil-logo--abbvie" aria-label="AbbVie"><img src="/assets/images/affil-abbvie.png" alt="abbvie" /></a>
