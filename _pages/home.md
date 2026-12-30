@@ -18,10 +18,6 @@ classes: wide home-mockup
         <a href="https://www.ucsc.edu/" target="_blank" rel="noopener" class="tp-affil-logo tp-affil-logo--ucsc" aria-label="UC Santa Cruz"><img src="/assets/images/affil-ucsc.png" alt="UC Santa Cruz" /></a>
       </div>
 
-      <p class="tp-hero__bio">
-        I develop and apply modern statistical methods in biopharmaceutical research, with a focus on Bayesian inference.
-      </p>
-
       <div class="tp-hero__actions">
         <a href="mailto:tpourmoh@ucsc.edu" class="tp-btn tp-btn--primary"><i class="fa-solid fa-envelope"></i> Contact</a>
         <a href="https://github.com/tpourmohamad" target="_blank" rel="noopener" class="tp-btn"><i class="fa-brands fa-github"></i> GitHub</a>
