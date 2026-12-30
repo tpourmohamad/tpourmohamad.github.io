@@ -18,16 +18,6 @@ classes: wide home-mockup
         <a href="https://www.ucsc.edu/" target="_blank" rel="noopener" class="tp-affil-logo tp-affil-logo--ucsc" aria-label="UC Santa Cruz"><img src="/assets/images/affil-ucsc.png" alt="UC Santa Cruz" /></a>
       </div>
 
-      <p class="tp-hero__bio">
-        I am a statistician working at the intersection of Bayesian methodology and biopharmaceutical research.
-      </p>
-
-      <div class="tp-hero__actions">
-        <a href="mailto:tpourmoh@ucsc.edu" class="tp-btn tp-btn--primary"><i class="fa-solid fa-envelope"></i> Contact</a>
-        <a href="https://github.com/tpourmohamad" target="_blank" rel="noopener" class="tp-btn"><i class="fa-brands fa-github"></i> GitHub</a>
-        <a href="https://scholar.google.com/citations?user=mG3KCtsAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener" class="tp-btn"><i class="fa-solid fa-graduation-cap"></i> Scholar</a>
-        <a href="https://www.linkedin.com/in/tony-pourmohamad-3a41021b/" target="_blank" rel="noopener" class="tp-btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-      </div>
     </div>
 
     <div class="tp-hero__portrait">
