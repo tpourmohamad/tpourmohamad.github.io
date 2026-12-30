@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tony Pourmohamad</title>
+
+  <style>
+    :root {
+      --bg: #fdfdfd;
+      --text: #333333;
+      --heading: #1a1a1a;
+      --muted: #666666;
+      --accent: #315e83;
+      --border: #e5e5e5;
+      --max-width: 760px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 60px auto;
+      padding: 0 24px;
+    }
+
+    /* Top Header & Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .site-title {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+      text-decoration: none;
+    }
+
+    .site-title:hover {
+      text-decoration: none;
+    }
+
+    /* Hide the top-left site title on the Home page while keeping nav aligned right */
+    body.is-home .site-title {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--heading);
+      text-decoration: none;
+    }
+
+    nav a.active {
+      border-bottom: 1px solid var(--heading);
+      padding-bottom: 2px;
+    }
+
+    /* Links */
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Views */
+    main {
+      min-height: 55vh;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Headings & Bio */
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--heading);
+    }
+
+    .affiliation {
+      margin: 2px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 18px 0 32px;
+      font-size: 14px;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    section {
+      margin-top: 32px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--heading);
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .interest-list {
+      margin: 6px 0 16px;
+      padding-left: 22px;
+    }
+
+    .interest-list li {
+      margin: 0 0 4px;
+    }
+
+    /* Publications */
+    .publication-list {
+      margin: 0;
+      padding-left: 26px;
+    }
+
+    .publication-list li {
+      margin: 0 0 13px;
+      padding-left: 4px;
+    }
+
+    .publication-list li::marker {
+      color: #999;
+      font-size: 14px;
+    }
+
+    .publication-title {
+      color: var(--heading);
+      font-weight: 500;
+    }
+
+    .pub-links {
+      font-size: 13.5px;
+      margin-left: 4px;
+    }
+
+    /* Software */
+    .software-entry {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .software-entry:first-of-type {
+      border-top: 1px solid var(--border);
+    }
+
+    .software-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .software-name {
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--heading);
+    }
+
+    .software-links {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .software-entry p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Seamless hex-sticker wall at the bottom of Software (no box, no border, no heading) */
+    .hex-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .hex-row img {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      display: block;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--heading);
+      text-decoration: none;
+    }
+
+    .footer-links svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    /* Book Detail Views */
+    .book-breadcrumb {
+      margin: 0 0 18px;
+      font-size: 14px;
+    }
+
+    .book-detail {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      margin-top: 24px;
+    }
+
+    .book-detail-cover {
+      flex: 0 0 210px;
+    }
+
+    .book-detail-cover img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .book-detail-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .book-meta-list {
+      margin: 16px 0 20px;
+      padding-left: 20px;
+    }
+
+    .book-meta-list li {
+      margin: 0 0 6px;
+    }
+
+    .book-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #ffffff;
+      background: var(--accent);
+      border-radius: 4px;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .book-btn:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+
+    .page-banner {
+      margin: 0 0 28px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .page-banner img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .page-banner img {
+        height: 125px;
+      }
+    }
+
+    /* Home Hero (name + affiliations left, circular photo right) */
+    .home-hero {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 12px;
+    }
+
+    .home-hero-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .home-hero-photo {
+      flex: 0 0 148px;
+      width: 148px;
+      height: 148px;
+      margin-right: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 36px auto;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .publication-list {
+        padding-left: 20px;
+      }
+
+      .book-detail {
+        flex-direction: column;
+      }
+
+      .book-detail-cover {
+        flex: none;
+        width: 180px;
+      }
+
+      .home-hero {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .home-hero-photo {
+        flex: none;
+        width: 124px;
+        height: 124px;
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+<body class="is-home">
+  <div class="container">
+    <header>
+      <a href="#home" class="site-title" data-target="home">Tony Pourmohamad</a>
+      <nav aria-label="Main navigation">
+        <a href="#home" class="active" data-target="home">Home</a>
+        <a href="#publications" data-target="publications">Publications</a>
+        <a href="#software" data-target="software">Software</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <div id="home" class="view active">
+        <div class="page-banner">
+          <img src="assets/images/banner-coast.jpg" alt="Coastal cliffs and ocean banner">
+        </div>
+        <div class="home-hero">
+          <div class="home-hero-text">
+            <h1>Tony Pourmohamad</h1>
+            <p class="affiliation">Associate Director, Exploratory Statistics · AbbVie</p>
+            <p class="affiliation">Assistant Adjunct Professor · University of California, Santa Cruz</p>
+          </div>
+          <img class="home-hero-photo" src="assets/images/me.jpeg" alt="Tony Pourmohamad">
+        </div>
+
+
+
+        <section>
+          <h2>Welcome</h2>
+          <p>
+            I am an Associate Director in Exploratory Statistics at AbbVie.
+          </p>
+          <p>
+            Previously, I was a Principal Statistical Scientist in the Department
+            of Data and Statistical Sciences at Genentech. I received my Ph.D. in
+            Statistics and Applied Mathematics from the University of California,
+            Santa Cruz, where my doctoral research focused on constrained
+            optimization for computer experiments.
+          </p>
+          <p>
+            In addition to my industry role, I am an Assistant Adjunct Professor
+            in the Department of Statistics at the University of California,
+            Santa Cruz, and an Associate Editor for <em>Technometrics</em>.
+          </p>
+          <p>
+            Broadly speaking, my research interests include:
+          </p>
+          <ul class="interest-list">
+            <li>Bayesian statistics</li>
+            <li>Bayesian optimization</li>
+            <li>modeling of computer experiments</li>
+            <li>clinical and nonclinical biostatistics</li>
+          </ul>
+          <p>
+            My work focuses on developing and applying statistical methods to
+            problems arising in biopharmaceutical research and development.
+          </p>
+        </section>
+
+        <section>
+          <h2>Publications</h2>
+          <p>
+            A complete list of publications, books, and scholarly contributions
+            is available on the
+            <a href="#publications" data-target="publications">Publications</a> page.
+          </p>
+        </section>
+
+        <section>
+          <h2>Software</h2>
+          <p>
+            I develop statistical software and computational tools for Bayesian
+            inference, optimization, and biopharmaceutical applications. See the
+            <a href="#software" data-target="software">Software</a> page.
+          </p>
+        </section>
+
+        <section id="contact">
+          <h2>Contact</h2>
+          <p>
+            Please feel free to <a href="mailto:tpourmoh@ucsc.edu">contact me</a> if you have
+            any questions or would like to inquire about potential academic
+            collaborations.
+          </p>
+        </section>
+      </div>
+
+      <!-- PUBLICATIONS -->
+      <div id="publications" class="view">
+        <div class="page-banner">
+          <img src="assets/images/banner-lighthouse.jpg" alt="Coastal lighthouse banner">
+        </div>
+        <h1>Publications</h1>
+        <p class="intro">
+          Books, book chapters, journal articles, and other scholarly contributions.
+        </p>
+
+        <section>
+          <h2>Books</h2>
+          <ol class="publication-list">
+            <li>
+              <span class="publication-title">Case Studies in Bayesian Methods for Biopharmaceutical CMC</span>
+              (2022). P. Faya and T. Pourmohamad. Chapman and Hall/CRC.
+              <span class="pub-links">
+                <a href="#book-bayesian-cmc" data-target="book-bayesian-cmc">book page</a> ·
+                <a href="https://doi.org/10.1201/9781003255093" target="_blank" rel="noopener">publisher</a>
+              </span>
+            </li>
+            <li>
+              <span class="publication-title">Bayesian Optimization with Application to Computer Experiments</span>
+              (2021). T. Pourmohamad and H.K.H. Lee. Springer Cham.
+              <span class="pub-links">
+                <a href="#book-bayesian-optimization" data-target="book-bayesian-optimization">book page</a> ·
+                <a href="https://link.springer.com/book/10.1007/978-3-030-82458-7" target="_blank" rel="noopener">publisher</a>
+              </span>
+            </li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Book Chapters</h2>
+          <ol class="publication-list">
+            <li>
+              <span class="publication-title">Gaussian Processes</span>
+              (2025). H.K.H. Lee and T. Pourmohamad.
+              In <em>International Encyclopedia of Statistical Science</em>, Second Edition. Springer. 1020–1023.
+              <span class="pub-links"><a href="https://doi.org/10.1007/978-3-662-69359-9_246" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Bayesian Dissolution Testing</span>
+              (2022). T. Pourmohamad and R. Richardson.
+              In <em>Case Studies in Bayesian Methods for Biopharmaceutical CMC</em>. Chapman and Hall/CRC. 57–84.
+              <span class="pub-links"><a href="https://www.taylorfrancis.com/chapters/edit/10.1201/9781003255093-5/bayesian-dissolution-testing-tony-pourmohamad-robert-richardson" target="_blank" rel="noopener">link</a></span>
+            </li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Journal Articles</h2>
+          <ol class="publication-list">
+            <li>
+              <span class="publication-title">A Sequential Sampling Plan for Validating Container Closure Integrity</span>
+              (2026). T. Pourmohamad and R. Richardson.
+              Accepted to <em>Annals of Applied Statistics</em>.
+            </li>
+            <li>
+              <span class="publication-title">A Multiparametric In Vitro Strategy for Small Molecule Drug-Induced Liver Injury Risk Mitigation in Early Drug Development</span>
+              (2026). L.M. Norona, F. Meinkov, T. Kiyota, C. Lawson, C. Khojasteh, J. Liu, K. Johnson, T. Pourmohamad, L.T. Anger, W.R. Proctor and A.M. Fullerton.
+              <em>Toxicological Sciences</em>. 209(10):kfag124.
+              <span class="pub-links"><a href="https://doi.org/10.1093/toxsci/kfag124" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Calibrated Bayesian Nonparametric Tolerance Intervals</span>
+              (2026). T. Pourmohamad, R. Richardson, and B. Sansó.
+              <em>Technometrics</em>.
+              <span class="pub-links"><a href="https://www.tandfonline.com/doi/full/10.1080/00401706.2026.2699103" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Comparability Assessment for Changes to Manufacturing Processes: Industry Recommendations on Bayesian Practices</span>
+              (2026). J. Kim, S. Altan, D. Banton, T. Eilert, P. Faya, G. Hui, T. Pourmohamad, J. Reynolds, R. Sanchez, C. Thompson, Y. Zheng, and S. Novick.
+              <em>Statistics in Biopharmaceutical Research</em>.
+              <span class="pub-links"><a href="https://doi.org/10.1080/19466315.2026.2677711" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Sample size reduction in preclinical experiments: A Bayesian sequential decision-making framework</span>
+              (2026). J. Kang, T. Koulis, and T. Pourmohamad.
+              <em>Journal of Biopharmaceutical Statistics</em>. 36(6):1544–1559.
+              <span class="pub-links"><a href="https://doi.org/10.1080/10543406.2025.2556680" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Bioanalytical Method Comparison Strategy for Clinical Anti-drug Antibody Immunoassays</span>
+              (2024). R. Elliot, T. Pourmohamad, Y. Webb Vargas, W. Yan, I. Nijem, P. Siguenza, and Y. Song.
+              <em>The AAPS Journal</em>. 27(1):1–19.
+              <span class="pub-links"><a href="https://link.springer.com/article/10.1208/s12248-024-00999-3" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">A Proof-of-concept Rat Toxicity Study Highlights the Potential Utility and Challenges of Virtual Control Groups</span>
+              (2024). R. Andaya, R. Sullivan, T. Pourmohamad, M. Hayes, P. Maliver, S. Laing, C. Hasselgren, N. Dybdal, A.O. Adedeji, and L.T. Anger.
+              <em>ALTEX - Alternatives to animal experimentation</em>. 41(4):647–659.
+              <span class="pub-links"><a href="https://doi.org/10.14573/altex.2404201" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Equivalence Testing for Multiple Groups</span>
+              (2024). T. Pourmohamad and H.K.H. Lee.
+              <em>Stat</em>. 13(1):e645.
+              <span class="pub-links"><a href="https://doi.org/10.1002/sta4.645" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Automated Online Deconjugation of Antibody-Drug Conjugate for Small Molecule Drug Profiling</span>
+              (2023). R. Thomas, D. Song, T. Pourmohamad, K. Kurita, S. Chin, L. Dai, A. Goyon, C.D. Medley, J.A. Gruenhagen, and T. Chen.
+              <em>Journal of Chromatography A</em>.
+              <span class="pub-links"><a href="https://doi.org/10.1016/j.chroma.2023.464575" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Reduced Fasting Duration in Cynomolgus Monkeys Enhances Animal Welfare During Toxicology Studies</span>
+              (2023). A.O. Yemi, T. Pourmohamad, N. Tripathi, S. Zhong, K.R. Degner, F. Zhong, D. Sangaraju, K. Williams, and N. Dybdal.
+              <em>Toxicologic Pathology</em>.
+              <span class="pub-links"><a href="https://journals.sagepub.com/doi/10.1177/01926233231193395" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Combined PD-L1/TGFbeta Blockade Allows Expansion and Differentiation of Stem Cell-like CD8 T Cells in Immune Excluded Tumors</span>
+              (2023). A. Castiglioni, Y. Yang, K. Williams, A. Gogineni, R.S. Lane, A.W. Wang, J.A. Shyer, Z. Zhang, S. Mittman, A. Gutierrez, J.L. Astarita, M. Thai, J. Hung, Y.A. Yang, T. Pourmohamad, P. Himmels, M. De Simone, J. Elstrott, A. Capietto, R. Cubas, Z. Modrusan, W. Sandoval, J. Ziai, S.E. Gould, W. Fu, Y. Wang, J.T. Koerber, S. Sanjabi, I. Mellman, S.J. Turley, and S. Müller.
+              <em>Nature Communications</em>. 14(4703):1–19.
+              <span class="pub-links"><a href="https://www.nature.com/articles/s41467-023-40398-4" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Statistical Modeling Approaches for the Comparison of Dissolution Profiles</span>
+              (2023). T. Pourmohamad and H.K.T. Ng.
+              <em>Pharmaceutical Statistics</em>. 22(2):328–348.
+              <span class="pub-links"><a href="https://onlinelibrary.wiley.com/doi/10.1002/pst.2274" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Statistical Considerations for Design and Analysis of Stability, Comparability and Formulation Tests</span>
+              (2023). D. Coleman and T. Pourmohamad.
+              <em>Pharmaceutical Statistics</em>. 22(2):248–265.
+              <span class="pub-links"><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/pst.2269" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Continuous method validation: beyond one-time studies to characterize analytical methods</span>
+              (2023). P. Faya, S. Novick, J.W. Seaman Jr., J.J. Peterson, T. Pourmohamad, D. Banton, and Y. Zheng.
+              <em>Statistics in Biopharmaceutical Research</em>. 15(1):225–233.
+              <span class="pub-links"><a href="https://www.tandfonline.com/doi/abs/10.1080/19466315.2022.2036637" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Sequential Bayes Factors for Sample Size Reduction in Preclinical Experiments with Binary Outcomes</span>
+              (2023). T. Pourmohamad and C. Wang.
+              <em>Statistics in Biopharmaceutical Research</em>. 15(4):706–715.
+              <span class="pub-links"><a href="https://www.tandfonline.com/doi/abs/10.1080/19466315.2022.2123386" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Gaussian Process Modeling for Dissolution Curve Comparisons</span>
+              (2022). T. Pourmohamad, C.M. Oliva Avilés, and R. Richardson.
+              <em>The Journal of the Royal Statistical Society, Series C</em>. 71(2):331–351.
+              <span class="pub-links"><a href="https://rss.onlinelibrary.wiley.com/doi/10.1111/rssc.12535" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">First-In-Human Phase I Study of the OX40 Agonist MOXR0916 in Patients with Advanced Solid Tumors</span>
+              (2022). T.W. Kim, H.A. Burris, M.J. de Miguel Luken, M.J. Pishvaian, Y. Bang, M. Gordon, A. Awada, D.R. Camidge, F.S. Hodi, G.A. McArthur, W.H. Miller, A. Cervantes, L.Q. Chow, A.M. Lesokhin, A. Rutten, M. Sznol, D. Rishipathak, S. Chen, E. Stefanich, T. Pourmohamad, M. Anderson, J. Kim, M. Huseni, I. Rhee, and L.L. Siu.
+              <em>Clinical Cancer Research</em>.
+              <span class="pub-links"><a href="https://aacrjournals.org/clincancerres/article/doi/10.1158/1078-0432.CCR-21-4020/706911/First-In-Human-Phase-I-Study-of-the-OX40-Agonist" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Bayesian Optimization via Barrier Functions</span>
+              (2022). T. Pourmohamad and H.K.H. Lee.
+              <em>Journal of Computational and Graphical Statistics</em>. 31(1):74–83.
+              <span class="pub-links"><a href="https://www.tandfonline.com/doi/abs/10.1080/10618600.2021.1935270?journalCode=ucgs20" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">CompModels: A Suite of Computer Model Test Functions for Bayesian Optimization</span>
+              (2021). T. Pourmohamad.
+              <em>The R Journal</em>. 13(2):441–449.
+              <span class="pub-links"><a href="https://journal.r-project.org/archive/2021/RJ-2021-076/" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Validating Container Closure Integrity with Statistically Based Tests</span>
+              (2021). D. Coleman, T. Pourmohamad, Y. Webb Vargas, and M. Mossman.
+              <em>PDA Journal of Pharmaceutical Science and Technology</em>. 75(6):465–473.
+              <span class="pub-links"><a href="https://journal.pda.org/content/75/6/465" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">A Phase I dose-escalation study of DCLL9718S, an antibody-drug conjugate targeting C-type lectin-like molecule-1 (CLL-1) in patients with acute myeloid leukemia</span>
+              (2021). N. Daver, A. Salhotra, J.M. Brandwein, N.A. Podoltsev, D.A. Pollyea, J.G. Jurcic, S. Assouline, K. Yee, et al.
+            </li>
+            <li>
+              <span class="publication-title">Bimodal expression of potential drug target CLL-1 (CLEC12A) on CD34+ blasts of AML patient</span>
+              (2021). L.L. Ngai, C.Y. Ma, O. Maguire, A.D. Do, A. Robert, A.C. Logan, E.A. Griffiths, M.J. Nemeth, C. Green, T. Pourmohamad, B.J. van Kuijk, A.N. Snel, Z.W. Kwidama, B. Venniker-Punt, J. Cooper, M.G. Manz, B.T. Gjertsen, L. Smit, G.J. Ossenkoppele, J.J.W.M. Janssen, J. Cloos, and T. Sumiyoshi.
+              <em>European Journal of Haematology</em>. 107(3):343–353.
+              <span class="pub-links"><a href="https://onlinelibrary.wiley.com/doi/10.1111/ejh.13672" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">The Utility of Novel Biomarkers in Mice for Drug Development Studies</span>
+              (2021). A.O. Adedeji, T. Pourmohamad, Y.-Z. Gu, J. Kanerva, Y. Chen, E. Atabakhsh, M. Tackett, F. Chen, B. Bhatt, T. Gury, O. Dorchies, M. Sonee, M. Morgan, J. Burkey, J.-C. Gautier, and J. McDuffie.
+              <em>International Journal of Toxicology</em>. 40(1):15–25.
+              <span class="pub-links"><a href="https://journals.sagepub.com/doi/10.1177/1091581820970498" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">The Statistical Filter Approach to Constrained Optimization</span>
+              (2020). T. Pourmohamad and H.K.H. Lee.
+              <em>Technometrics</em>. 62(3):303–312.
+              <span class="pub-links"><a href="https://doi.org/10.1080/00401706.2019.1638304" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Phase I Study of the Indoleamine 2,3-Dioxygenase 1 (IDO1) Inhibitor Navoximod (GCD-0919) Administered with PD-L1 Inhibitor (Atezolizumab) in Advanced Solid Tumors</span>
+              (2019).
+            </li>
+            <li>
+              <span class="publication-title">Phase I Study of the Anti-beta5-alpha1 Monoclonal Antibody MINT1526A With or Without Bevacizumab in Patients with Advanced Solid Tumors</span>
+              (2018).
+            </li>
+            <li>
+              <span class="publication-title">Multivariate Stochastic Process Models for Correlated Responses of Mixed Type</span>
+              (2016).
+            </li>
+            <li>
+              <span class="publication-title">Brain arteriovenous malformation multiplicity predicts the diagnosis of hereditary hemorrhagic telangiectasia: quantitative assessment</span>
+              (2012).
+            </li>
+            <li>
+              <span class="publication-title">Silent Intralesional Microhemorrhage as a Risk Factor for Brain Arteriovenous Malformation Rupture</span>
+              (2012).
+            </li>
+            <li>
+              <span class="publication-title">An Admission Bioclinical Score to Predict 1-Year Outcomes in Patients Undergoing Aneurysm Coiling</span>
+              (2012).
+            </li>
+            <li>
+              <span class="publication-title">Perlecan domain V is upregulated in human brain arteriovenous malformation and could mediate the vascular endothelial growth factor effect in lesional tissue</span>
+              (2012).
+            </li>
+            <li>
+              <span class="publication-title">Evaluating Performance of a New Combined Grading Scale for Selecting Patients with Brain Arteriovenous Malformations for Surgery</span>
+              (2012). H. Kim, T. Pourmohamad, C.E. McCulloch, M.T. Lawton, and W.L. Young.
+              <em>Stroke</em>. 43(9):2497–2499.
+              <span class="pub-links"><a href="https://www.ahajournals.org/doi/abs/10.1161/STROKEAHA.112.661942" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Brain arteriovenous malformations associated with hereditary hemorrhagic telangiectasia: Gene-phenotype correlations</span>
+              (2012). T. Nishida, M.E. Faughnan, T. Krings, M. Chakinala, J.R. Gossage, W.L. Young, H. Kim, T. Pourmohamad, K.J. Henderson, S.D. Schrum, M. James, N. Quinnine, A. Bharatha, K.G. Terbrugge, and R.I. White Jr.
+              <em>American Journal of Medical Genetics</em>. 158A(11):2829–2834.
+              <span class="pub-links"><a href="https://pubmed.ncbi.nlm.nih.gov/22991266/" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Cerebellar Arteriovenous Malformations: Anatomical Subtypes, Surgical Results, and Increased Predictive Accuracy of the Supplementary Grading System</span>
+              (2012). A. Rodriguez-Hernandez, H. Kim, T. Pourmohamad, W.L. Young, and M.T. Lawton.
+              <em>Neurosurgery</em>. 71(6):1111–1124.
+              <span class="pub-links"><a href="https://pubmed.ncbi.nlm.nih.gov/22986595/" target="_blank" rel="noopener">link</a></span>
+            </li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Other Publications</h2>
+          <ol class="publication-list">
+            <li>
+              <span class="publication-title">A Call for Regulatory Guidance on Bayesian Methods in the Statistical Support of CMC Development Studies</span>
+              (2024). S. Altan, P. Faya, J. Kim, D. LeBlond, S. Novick, T. Pourmohamad, and C. Thompson.
+              <em>Biopharmaceutical Report</em>. 31(1):29–38.
+              <span class="pub-links"><a href="https://higherlogicdownload.s3.amazonaws.com/AMSTAT/fa4dd52c-8429-41d0-abdf-0011047bfa19/UploadedImages/BIOP%20Report/BioPharm_Spring24_4.pdf" target="_blank" rel="noopener">link</a></span>
+            </li>
+            <li>
+              <span class="publication-title">Surrogates: Gaussian Process Modeling, Design, and Optimization for the Applied Sciences</span>
+              (2021). T. Pourmohamad.
+              <em>Technometrics</em>. 62(3):303–312.
+              <span class="pub-links"><a href="https://www.tandfonline.com/doi/full/10.1080/00401706.2020.1865008" target="_blank" rel="noopener">link</a></span>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- SOFTWARE -->
+      <div id="software" class="view">
+        <div class="page-banner">
+          <img src="assets/images/banner-railroad.jpg" alt="Forest railroad tracks banner">
+        </div>
+        <h1>Software</h1>
+        <p class="intro">R packages that I have written or am currently developing.</p>
+
+        <div class="software-entry">
+          <div class="software-header">
+            <span class="software-name">CompModels</span>
+            <span class="software-links">
+              <a href="https://cran.r-project.org/package=CompModels" target="_blank" rel="noopener">CRAN</a>
+            </span>
+          </div>
+          <p>Pseudo Computer Models for Optimization</p>
+        </div>
+
+        <div class="software-entry">
+          <div class="software-header">
+            <span class="software-name">BayesDissolution</span>
+            <span class="software-links">
+              <a href="https://cran.r-project.org/package=BayesDissolution" target="_blank" rel="noopener">CRAN</a>
+              ·
+              <a href="https://github.com/tpourmohamad/BayesDissolution" target="_blank" rel="noopener">GitHub</a>
+            </span>
+          </div>
+          <p>Bayesian Models for Dissolution Testing</p>
+        </div>
+
+        <div class="software-entry">
+          <div class="software-header">
+            <span class="software-name">bmet</span>
+            <span class="software-links">
+              <a href="https://cran.r-project.org/package=bmet" target="_blank" rel="noopener">CRAN</a>
+              ·
+              <a href="https://github.com/tpourmohamad/bmet" target="_blank" rel="noopener">GitHub</a>
+            </span>
+          </div>
+          <p>Bayesian Multigroup Equivalence Testing</p>
+        </div>
+
+        <div class="software-entry">
+          <div class="software-header">
+            <span class="software-name">gibbsTI</span>
+            <span class="software-links">
+              <a href="https://cran.r-project.org/package=gibbsTI" target="_blank" rel="noopener">CRAN</a>
+              ·
+              <a href="https://github.com/tpourmohamad/gibbsTI" target="_blank" rel="noopener">GitHub</a>
+            </span>
+          </div>
+          <p>Calibrated Gibbs Posteriors for Tolerance Intervals</p>
+        </div>
+
+        <!-- Hex sticker wall rendered seamlessly at the bottom (no section heading or box) -->
+        <div class="hex-row">
+          <img src="assets/hex/chronohexwall.png" alt="CompModels, BayesDissolution, bmet, and gibbsTI hex stickers">
+        </div>
+      </div>
+
+      <!-- BOOK: BAYESIAN CMC -->
+      <div id="book-bayesian-cmc" class="view">
+        <p class="book-breadcrumb"><a href="#publications" data-target="publications">&larr; Back to Publications</a></p>
+        <h1>Case Studies in Bayesian Methods for Biopharmaceutical CMC</h1>
+        <p class="intro">Edited by Paul Faya and Tony Pourmohamad &middot; 2022 &middot; Chapman &amp; Hall/CRC</p>
+
+        <div class="book-detail">
+          <div class="book-detail-cover">
+            <img src="assets/images/book-cmc-case-studies.jpg" alt="Case Studies in Bayesian Methods for Biopharmaceutical CMC cover">
+          </div>
+          <div class="book-detail-body">
+            <p>
+              A collection of applied case studies illustrating Bayesian methods in biopharmaceutical chemistry,
+              manufacturing, and controls (CMC), bridging statistical methodology and real-world pharmaceutical development.
+            </p>
+            <ul class="book-meta-list">
+              <li><strong>Editors:</strong> Paul Faya and Tony Pourmohamad</li>
+              <li><strong>Publisher:</strong> Chapman &amp; Hall/CRC (Biostatistics Series)</li>
+              <li><strong>Year:</strong> 2022</li>
+            </ul>
+            <p>
+              <a class="book-btn" href="https://doi.org/10.1201/9781003255093" target="_blank" rel="noopener">Publisher Page &rarr;</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOK: BAYESIAN OPTIMIZATION -->
+      <div id="book-bayesian-optimization" class="view">
+        <p class="book-breadcrumb"><a href="#publications" data-target="publications">&larr; Back to Publications</a></p>
+        <h1>Bayesian Optimization with Application to Computer Experiments</h1>
+        <p class="intro">Tony Pourmohamad and Herbert K. H. Lee &middot; 2021 &middot; Springer</p>
+
+        <div class="book-detail">
+          <div class="book-detail-cover">
+            <img src="assets/images/book-bayesian-optimization.jpg" alt="Bayesian Optimization with Application to Computer Experiments cover">
+          </div>
+          <div class="book-detail-body">
+            <p>
+              This book develops Bayesian optimization methodology with an emphasis on computer experiments, covering
+              surrogate modeling, acquisition functions, and practical strategies for optimizing expensive-to-evaluate functions.
+            </p>
+            <ul class="book-meta-list">
+              <li><strong>Authors:</strong> Tony Pourmohamad and Herbert K. H. Lee</li>
+              <li><strong>Publisher:</strong> Springer (SpringerBriefs in Statistics)</li>
+              <li><strong>Year:</strong> 2021</li>
+            </ul>
+            <p>
+              <a class="book-btn" href="https://link.springer.com/book/10.1007/978-3-030-82458-7" target="_blank" rel="noopener">Publisher Page &rarr;</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Tony Pourmohamad</span>
+      <div class="footer-links">
+        <a href="mailto:tpourmoh@ucsc.edu" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span>Email</span>
+        </a>
+        <a href="https://github.com/tpourmohamad" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://scholar.google.com/citations?user=mG3KCtsAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>
+          <span>Scholar</span>
+        </a>
+        <a href="https://www.linkedin.com/in/tony-pourmohamad-3a41021b/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const navLinks = document.querySelectorAll('nav a');
+    const triggerLinks = document.querySelectorAll('[data-target]');
+    const views = document.querySelectorAll('.view');
+
+    function showView(id) {
+      const targetId = document.getElementById(id) ? id : 'home';
+      document.body.classList.toggle('is-home', targetId === 'home');
+      views.forEach(view => view.classList.toggle('active', view.id === targetId));
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.target === targetId);
+      });
+    }
+
+    triggerLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = link.dataset.target;
+        history.pushState(null, '', target === 'home' ? '#' : `#${target}`);
+        showView(target);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    });
+
+    window.addEventListener('popstate', () => {
+      const hash = window.location.hash.replace('#', '') || 'home';
+      showView(hash);
+    });
+
+    showView(window.location.hash.replace('#', '') || 'home');
+  </script>
+</body>
+</html>
