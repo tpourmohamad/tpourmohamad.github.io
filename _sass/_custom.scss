@@ -1528,9 +1528,50 @@ h1, h2, h3, h4,
     white-space: nowrap !important;
   }
 
-  /* Keep inline Home hidden in the bar, but keep the hamburger toggle visible */
+  /* Make .visible-links behave as the mobile dropdown menu when open (never hide the links from greedy-nav JS) */
   .masthead .greedy-nav .visible-links {
-    display: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    min-width: 190px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: $tp-bg !important;
+    border: 1px solid $tp-rule !important;
+    box-shadow: 0 6px 18px rgba(11, 45, 72, 0.14) !important;
+    z-index: 70 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(-6px) !important;
+    transition: opacity 0.16s ease, transform 0.16s ease !important;
+  }
+
+  .masthead .greedy-nav .visible-links.tp-mobile-open {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+
+  .masthead .greedy-nav .visible-links li {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border-bottom: 1px solid $tp-rule !important;
+  }
+
+  .masthead .greedy-nav .visible-links li:last-child {
+    border-bottom: none !important;
+  }
+
+  .masthead .greedy-nav .visible-links a {
+    display: block !important;
+    margin: 0 !important;
+    padding: 12px 16px !important;
+    color: $tp-navy !important;
+    white-space: nowrap !important;
   }
 
   .masthead .greedy-nav__toggle,
